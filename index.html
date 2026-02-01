@@ -8,35 +8,75 @@
 </head>
 <body>
     
+    <div class="bg-decoration">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+    </div>
+
+   
     <div id="creator-page" class="page active">
         <div class="container">
             <header class="header">
-                <h1 class="logo">HeartLink</h1>
-                <p class="tagline">Where hearts connect 💕</p>
+                <div class="logo-container">
+                    <div class="heart-icon">💕</div>
+                    <h1 class="logo">HeartLink</h1>
+                </div>
+                <p class="tagline">Where hearts connect</p>
+                <div class="sparkles">✨ ✨ ✨</div>
             </header>
 
-            <div class="card">
-                <h2>Create Your Valentine Proposal</h2>
+            <div class="card glass-effect">
+                <div class="card-header">
+                    <h2>Create Your Valentine Proposal</h2>
+                    <p class="subtitle">Craft the perfect moment 💖</p>
+                </div>
                 
                 <form id="proposal-form">
                     <div class="form-group">
-                        <label for="partner-name">Partner's Name</label>
-                        <input type="text" id="partner-name" placeholder="Enter their name" required>
+                        <label for="your-email">
+                            <span class="label-icon"></span>
+                            Your Email
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="email" id="your-email" placeholder="your@email.com" required>
+                            <span class="input-hint">To receive their sweet response</span>
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="love-message">Your Love Message</label>
-                        <textarea id="love-message" rows="4" placeholder="Write something sweet..." required></textarea>
+                        <label for="partner-name">
+                            <span class="label-icon"></span>
+                            Valentine's Name
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="text" id="partner-name" placeholder="Their beautiful name" required>
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Choose a Theme</label>
+                        <label for="love-message">
+                            <span class="label-icon">💌</span>
+                            Your Love Message
+                        </label>
+                        <div class="input-wrapper">
+                            <textarea id="love-message" rows="4" placeholder="Pour your heart out..." required></textarea>
+                            <span class="char-count" id="char-count">0 characters</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="label-icon">🎨</span>
+                            Choose Your Vibe
+                        </label>
                         <div class="theme-selector">
                             <label class="theme-option">
                                 <input type="radio" name="theme" value="cute" checked>
                                 <span class="theme-card">
                                     <span class="theme-emoji">🐻</span>
                                     <span class="theme-name">Cute</span>
+                                    <span class="theme-desc">Sweet & Playful</span>
                                 </span>
                             </label>
                             <label class="theme-option">
@@ -44,6 +84,7 @@
                                 <span class="theme-card">
                                     <span class="theme-emoji">🌹</span>
                                     <span class="theme-name">Romantic</span>
+                                    <span class="theme-desc">Classic Love</span>
                                 </span>
                             </label>
                             <label class="theme-option">
@@ -51,59 +92,108 @@
                                 <span class="theme-card">
                                     <span class="theme-emoji">✨</span>
                                     <span class="theme-name">Minimal</span>
+                                    <span class="theme-desc">Pure & Simple</span>
                                 </span>
                             </label>
                         </div>
                     </div>
 
                     <button type="submit" class="btn btn-primary">
-                        Generate HeartLink 💕
+                        <span class="btn-text">Generate HeartLink</span>
+                        <span class="btn-icon">💕</span>
                     </button>
                 </form>
             </div>
+        </div>
+    </div>
 
-            <!-- Link Generated Modal -->
-            <div id="link-modal" class="modal">
-                <div class="modal-content">
-                    <h3>Your HeartLink is Ready! 💖</h3>
-                    <p>Share this link with your special someone:</p>
-                    <div class="link-container">
-                        <input type="text" id="generated-link" readonly>
-                        <button id="copy-btn" class="btn btn-secondary">Copy</button>
-                    </div>
-                    <p class="copy-status" id="copy-status"></p>
-                    <button id="close-modal" class="btn btn-primary">Close</button>
-                </div>
+    <
+    <div id="link-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-effect">
+            <div class="modal-icon">🎉</div>
+            <h3>Your HeartLink is Ready!</h3>
+            <p class="modal-subtitle">Share this magical link with your special someone</p>
+            
+            <div class="link-box">
+                <input type="text" id="generated-link" readonly>
+                <button id="copy-btn" class="btn btn-copy">
+                    <span id="copy-text">Copy</span>
+                    <span id="copy-icon">📋</span>
+                </button>
             </div>
+            
+            <p class="copy-status" id="copy-status"></p>
+            
+            <div class="notification-badge">
+                <span class="badge-icon">💌</span>
+                <span class="badge-text">You'll receive an email when they respond!</span>
+            </div>
+            
+            <button id="close-modal" class="btn btn-primary">
+                <span class="btn-text">Done</span>
+                <span class="btn-icon">✓</span>
+            </button>
         </div>
     </div>
 
    
     <div id="receiver-page" class="page">
         <div class="container">
-            <!-- Floating hearts background -->
+           
             <div class="hearts-container" id="hearts-container"></div>
 
-            <div class="proposal-card">
+            <div class="proposal-card glass-effect">
+                <div class="proposal-decoration">
+                    <div class="rose">🌹</div>
+                    <div class="rose">🌹</div>
+                </div>
+                
                 <div class="proposal-content">
-                    <h2 class="greeting">Dear <span id="partner-name-display"></span>,</h2>
-                    <p class="message" id="message-display"></p>
+                    <h2 class="greeting">
+                        <span class="greeting-text">Dear</span>
+                        <span class="name-highlight" id="partner-name-display"></span>
+                    </h2>
+                    
+                    <div class="message-box">
+                        <p class="message" id="message-display"></p>
+                    </div>
                     
                     <div class="question">
+                        <div class="question-decoration">
+                            <span class="heart-pulse">💖</span>
+                        </div>
                         <p class="question-text">Will you be my Valentine?</p>
                         <div class="button-group">
-                            <button class="btn btn-yes" id="yes-btn-1">Yes 💖</button>
-                            <button class="btn btn-yes" id="yes-btn-2">Yes of course 💕</button>
+                            <button class="btn btn-yes" id="yes-btn-1">
+                                <span class="yes-shimmer"></span>
+                                <span class="btn-content">Yes </span>
+                            </button>
+                            <button class="btn btn-yes" id="yes-btn-2">
+                                <span class="yes-shimmer"></span>
+                                <span class="btn-content">Yes of course </span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
 
-           
+         
             <div id="celebration" class="celebration hidden">
                 <div class="celebration-content">
-                    <h2 class="celebration-title">Yay! 🎉</h2>
-                    <p class="celebration-message">You just made someone very happy! 💕</p>
+                    <div class="celebration-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                    <h2 class="celebration-title">Yay! </h2>
+                    <p class="celebration-message">You just made someone very happy!</p>
+                    <div class="celebration-hearts">
+                        <span>💕</span>
+                        <span>💖</span>
+                        <span>💗</span>
+                    </div>
+                    <p class="email-info"> Notification sent!</p>
                 </div>
                 <div class="confetti-container" id="confetti-container"></div>
             </div>
